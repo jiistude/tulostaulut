@@ -3,36 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PuHu tulostaulut</title>
-<meta name="theme-color" content="#0d0f11">
+<title>Tulostaulut | PuHu</title>
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikoni-192.png">
 <link rel="apple-touch-icon" href="ikoni-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0f11;color:#f3f0ea;font:16px/1.5 Barlow,system-ui,sans-serif;padding:24px}
-main{width:min(720px,100%);display:grid;gap:28px}
-h1{margin:0;font:700 clamp(36px,7vw,56px)/1.05 "Barlow Condensed",sans-serif;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-a{display:grid;gap:6px;padding:28px 24px;border-radius:18px;background:#16191c;border:1px solid #2a2f35;color:inherit;text-decoration:none;border-top:4px solid var(--c)}
-a:hover{background:#1c2024}
-a:focus-visible{outline:3px solid #fff8;outline-offset:3px}
-a b{font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--c)}
-a span{color:#a3a9b0}
-p{margin:0;text-align:center;color:#7d838a;font-size:14px}
+  /* Tyylit pelit.puhujuniorit.fi:n (repo puhupelaa) mukaan. */
+  :root {
+    --punainen: #D62A32;
+    --punainen-tumma: #B5222A;
+    --musta: #111;
+    --teksti: #111;
+    --himmea: #5E5E5E;
+    --raja: #E2E2E2;
+    --pinta: #F6F6F6;
+    --tausta: #FFFFFF;
+    --fontti: "Jost", "Futura PT", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--tausta); color: var(--teksti);
+    font-family: var(--fontti); font-size: 17px; line-height: 1.5; letter-spacing: .01em;
+  }
+  a { color: inherit; }
+  .kehys { max-width: 760px; margin: 0 auto; padding: 0 16px 4rem; }
+
+  .sivupaa { padding: 1.5rem 0 0; }
+  .logo { display: inline-block; line-height: 0; }
+  .logo img { height: 60px; width: auto; display: block; }
+  header.otsikko { padding: 2rem 0 1.25rem; }
+  h1 {
+    font-size: clamp(1.45rem, 6.6vw, 2.75rem); line-height: 1.08; margin: 0;
+    text-transform: uppercase; font-weight: 700; letter-spacing: .01em;
+  }
+  .alaotsikko {
+    margin: .6rem 0 0; color: var(--punainen); font-weight: 500;
+    text-transform: uppercase; letter-spacing: .06em; font-size: 1.1rem;
+  }
+  .selite { color: var(--himmea); margin: 1rem 0 0; }
+
+  .osio {
+    font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--punainen); margin: 2rem 0 .6rem;
+  }
+  .taulu {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; align-items: center;
+    border: 1px solid var(--raja); border-left: 4px solid var(--vari);
+    padding: 1rem 1rem 1.05rem 1rem; margin-bottom: .7rem; text-decoration: none; background: var(--tausta);
+  }
+  .taulu:hover { border-color: var(--vari); box-shadow: 0 0 0 1px var(--vari); }
+  .taulu:focus-visible { outline: 3px solid var(--vari); outline-offset: 2px; }
+  .nimi { font-size: 1.35rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; margin: 0; }
+  .tiedot { color: var(--himmea); font-size: .95rem; margin: .3rem 0 0; }
+  .nappi {
+    display: inline-block; white-space: nowrap;
+    background: var(--punainen); color: #fff; border: 2px solid var(--punainen);
+    padding: .6rem 1rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+  }
+  .taulu:hover .nappi { background: var(--punainen-tumma); border-color: var(--punainen-tumma); }
+
+  .huomio { background: var(--pinta); border-left: 4px solid var(--punainen); padding: .8rem 1rem; margin: 2rem 0 0; font-size: .95rem; }
+
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--himmea); }
+  footer a { color: var(--himmea); text-underline-offset: 3px; }
+
+  @media (max-width: 420px) {
+    body { font-size: 16px; }
+    .sivupaa { padding-top: 1rem; }
+    .logo img { height: 48px; }
+    header.otsikko { padding: 1.5rem 0 1rem; }
+    .taulu { grid-template-columns: 1fr; }
+    .nappi { justify-self: start; margin-top: .4rem; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>PuHu tulostaulut</h1>
-  <div class="grid">
-    <a href="turnaus/" style="--c:#ff6b1a"><b>Turnaus</b><span>2 × 12 tai 2 × 15 min, joukkuevirheraja 7, yksi aikalisä per puoliaika</span></a>
-    <a href="sarjapelit/" style="--c:#49c2ff"><b>Sarjapelit</b><span>4 × 10 tai 4 × 8 min, joukkuevirheraja 4, aikalisät 2 + 3</span></a>
+<div class="kehys">
+  <div class="sivupaa">
+    <a class="logo" href="https://www.puhujuniorit.fi" aria-label="PuHu Juniorit, etusivu"><img src="logo.png" alt="PuHu Vantaa" width="750" height="274"></a>
   </div>
-  <p>Avaa taulu kerran verkkoyhteyden kanssa, niin se toimii jatkossa myös ilman verkkoa.</p>
-</main>
+
+  <header class="otsikko">
+    <h1>Tulostaulut</h1>
+    <p class="alaotsikko">Ottelun ajanottoon</p>
+    <p class="selite">Selaimessa toimiva tulostaulu: peliaika, pisteet, joukkuevirheet ja aikalisät. Avaa taulu läppärillä tai tabletilla ja kytke tarvittaessa isompaan näyttöön.</p>
+  </header>
+
+  <h2 class="osio">Valitse taulu</h2>
+  <main>
+    <a class="taulu" href="turnaus/" style="--vari:#D62A32">
+      <div>
+        <p class="nimi">Turnaus</p>
+        <p class="tiedot">2 × 12 tai 2 × 15 min · joukkuevirheet puoliajoittain, raja 7 · 1 aikalisä per puoliaika</p>
+      </div>
+      <span class="nappi">Avaa <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="taulu" href="sarjapelit/" style="--vari:#111">
+      <div>
+        <p class="nimi">Sarjapelit</p>
+        <p class="tiedot">4 × 10 tai 4 × 8 min · joukkuevirheraja 4 · aikalisät 2 + 3</p>
+      </div>
+      <span class="nappi">Avaa <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </main>
+
+  <p class="huomio">Avaa taulu kerran verkkoyhteyden kanssa, niin se toimii jatkossa myös ilman verkkoa.</p>
+
+  <footer>
+    <p><a href="https://www.puhujuniorit.fi">PuHu Juniorit ry</a></p>
+  </footer>
+</div>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
