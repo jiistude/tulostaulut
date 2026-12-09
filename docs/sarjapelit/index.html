@@ -130,15 +130,18 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
 <div class="ov" id="ov">
   <form class="dlg" id="form">
     <h2>Pelin asetukset</h2>
-    <div class="presets"><button type="button" data-p="10,4,5,2,15,2">FIBA 4×10</button><button type="button" data-p="8,4,4,2,10,2">Juniorit 4×8</button><button type="button" data-p="20,2,5,2,10,2">2×20</button></div>
+    <div class="presets"><button type="button" data-p="10,4,5,2,5,2">4×10</button><button type="button" data-p="8,4,4,2,5,2">4×8</button></div>
     <label class="f">Jakson pituus (min)<input id="cLen" type="number" min="1" max="60" step="0.5"></label>
     <label class="f">Jaksojen määrä<select id="cPer"><option>2</option><option>4</option></select></label>
     <label class="f">Jatkoajan pituus (min)<input id="cOt" type="number" min="1" max="20" step="0.5"></label>
     <label class="f">Tauko jaksojen välillä (min)<input id="cBrk" type="number" min="0.5" max="30" step="0.5"><small>1.–2. ja 3.–4. jakson välissä (FIBA: 2).</small></label>
-    <label class="f">Puoliaikatauko (min)<input id="cHalf" type="number" min="0.5" max="60" step="0.5"><small>FIBA: 15.</small></label>
+    <label class="f">Puoliaikatauko (min)<input id="cHalf" type="number" min="0.5" max="60" step="0.5"><small>FIBA: 15. Juniori- ja harrastesarjoissa yleensä 5.</small></label>
     <label class="f">Tauko ennen jatkoaikaa (min)<input id="cOtBrk" type="number" min="0.5" max="30" step="0.5"><small>FIBA: 2.</small></label>
+    <label class="f">Näytä ennakkolaskuri<select id="cUsePre"><option value="0">Ei</option><option value="1">Kyllä</option></select></label>
+    <div id="preBox" style="display:grid;gap:14px">
     <label class="f">Ennakkolaskuri (min)<input id="cPre" type="number" min="0.5" max="180" step="0.5"></label>
     <label class="f">tai ottelun alkamisaika<input id="cStart" type="time"><small>Jos alkamisaika on annettu, ennakkolaskuri laskee siihen. Muuten käytetään yllä olevaa kestoa.</small></label>
+    </div>
     <label class="f">Joukkuevirheraja<input id="cPen" type="number" min="1" max="10"><small>Rajan ylittävistä virheistä vapaaheitot; virheluvun tilalle tulee punainen suorakaide (FIBA: 4).</small></label>
     <label class="f">Automaattinen summeri<select id="cBuzz"><option value="1">Päällä</option><option value="0">Pois</option></select></label>
     <label class="f">Summerin ääni<select id="cSound"><option value="perus">Perus</option><option value="halli">Hallisummeri</option><option value="korkea">Korkea</option><option value="syva">Syvä torvi</option></select></label>
@@ -150,10 +153,10 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='kori-tulostaulu-v2';
-const DEF={cfg:{len:10,periods:4,ot:5,pen:4,buzz:true,sound:'perus',brk:2,half:15,otBrk:2,pre:20,startAt:''},
+const KEY='kori-tulostaulu-v3';
+const DEF={cfg:{len:10,periods:4,ot:5,pen:4,buzz:true,sound:'perus',brk:2,half:5,otBrk:2,pre:20,startAt:'',usePre:false},
   home:{name:'Koti',score:0,fouls:0,to:2,toMax:2},away:{name:'Vieras',score:0,fouls:0,to:2,toMax:2},
-  phase:'pre',period:1,remain:1200000,msg:''};
+  phase:'game',period:1,remain:600000,msg:''};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg&&s.phase)S=s;}catch(e){}
 let running=false,last=0,hist=[],ac=null;
@@ -353,10 +356,10 @@ $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():do
 for(const t of ['home','away'])$(t+'N').addEventListener('input',e=>{S[t].name=e.target.value;save()});
 
 const F={cLen:'len',cOt:'ot',cPen:'pen',cBrk:'brk',cHalf:'half',cOtBrk:'otBrk',cPre:'pre'};
-function openSet(){stop();const c=S.cfg;for(const id in F)$(id).value=c[F[id]];$('cPer').value=c.periods;$('cStart').value=c.startAt||'';$('cBuzz').value=c.buzz?1:0;$('cSound').value=c.sound||'perus';$('ov').classList.add('show');$('cLen').focus()}
+function openSet(){stop();const c=S.cfg;for(const id in F)$(id).value=c[F[id]];$('cPer').value=c.periods;$('cStart').value=c.startAt||'';$('cUsePre').value=c.usePre?1:0;preVis();$('cBuzz').value=c.buzz?1:0;$('cSound').value=c.sound||'perus';$('ov').classList.add('show');$('cLen').focus()}
 const closeSet=()=>$('ov').classList.remove('show');
 function readCfg(){
-  const c={periods:+$('cPer').value,startAt:$('cStart').value||'',buzz:$('cBuzz').value==='1',sound:$('cSound').value};
+  const c={periods:+$('cPer').value,usePre:$('cUsePre').value==='1',startAt:$('cStart').value||'',buzz:$('cBuzz').value==='1',sound:$('cSound').value};
   for(const id in F){const v=+$(id).value;c[F[id]]=v>0?v:DEF.cfg[F[id]]}
   c.pen=Math.round(c.pen);return c;
 }
@@ -375,13 +378,17 @@ $('fixOv').addEventListener('click',e=>{if(e.target.id==='fixOv')closeFix()});
 $('fixForm').onsubmit=e=>{e.preventDefault();const ms=parseTime($('fixIn').value);
   if(ms===null||S.phase==='end'){$('fixIn').classList.add('bad');return}
   S.remain=ms;$('fixIn').value='';$('fixIn').classList.remove('bad');draw()};
+const preVis=()=>{$('preBox').style.display=$('cUsePre').value==='1'?'grid':'none'};
+$('cUsePre').onchange=preVis;
 $('set').onclick=openSet;$('cancel').onclick=closeSet;
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const v=b.dataset.p.split(',');['cLen','cPer','cOt','cBrk','cHalf','cOtBrk'].forEach((id,i)=>$(id).value=v[i])});
 $('form').onsubmit=e=>{e.preventDefault();
-  const wasFull=S.remain===fullMs();S.cfg=readCfg();
-  if(S.phase==='pre'||wasFull)S.remain=fullMs();
+  const wasFull=S.remain===fullMs(),fresh=!running&&S.period===1&&!S.home.score&&!S.away.score&&(S.phase==='pre'||wasFull);
+  S.cfg=readCfg();
+  if(fresh){if(S.cfg.usePre){S.phase='pre';S.remain=preMs()}else{enterGame()}S.msg=''}
+  else if(S.phase==='pre'||wasFull)S.remain=fullMs();
   closeSet();draw()};
-$('newGame').onclick=()=>{const cfg=readCfg();S=JSON.parse(JSON.stringify(DEF));S.cfg=cfg;S.remain=preMs();hist=[];running=false;endTimeout();closeSet();draw()};
+$('newGame').onclick=()=>{const cfg=readCfg();S=JSON.parse(JSON.stringify(DEF));S.cfg=cfg;if(cfg.usePre){S.phase='pre';S.remain=preMs()}else{enterGame()}hist=[];running=false;endTimeout();closeSet();draw()};
 
 document.addEventListener('keydown',e=>{
   if(e.key===' '&&$('fixOv').classList.contains('show')&&!e.target.matches('input,select')){e.preventDefault();audio();toggle();return}
