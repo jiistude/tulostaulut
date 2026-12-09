@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Käyttöohje | Tulostaulut | PuHu</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../ikoni-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tyylit pelit.puhujuniorit.fi:n (repo puhupelaa) mukaan. */
+  :root {
+    --punainen: #D62A32;
+    --punainen-tumma: #B5222A;
+    --musta: #111;
+    --teksti: #111;
+    --himmea: #5E5E5E;
+    --raja: #E2E2E2;
+    --pinta: #F6F6F6;
+    --tausta: #FFFFFF;
+    --fontti: "Jost", "Futura PT", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--tausta); color: var(--teksti);
+    font-family: var(--fontti); font-size: 17px; line-height: 1.55; letter-spacing: .01em;
+  }
+  a { color: var(--punainen); text-underline-offset: 3px; }
+  a:hover { color: var(--punainen-tumma); }
+  .kehys { max-width: 760px; margin: 0 auto; padding: 0 16px 4rem; }
+
+  .sivupaa { padding: 1.5rem 0 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .logo { display: inline-block; line-height: 0; }
+  .logo img { height: 60px; width: auto; display: block; }
+  .takaisin { color: var(--teksti); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; text-decoration: none; border: 2px solid var(--musta); padding: .5rem .8rem; }
+  .takaisin:hover { background: var(--musta); color: #fff; }
+  header.otsikko { padding: 2rem 0 1.25rem; }
+  h1 {
+    font-size: clamp(1.45rem, 6.6vw, 2.75rem); line-height: 1.08; margin: 0;
+    text-transform: uppercase; font-weight: 700; letter-spacing: .01em;
+  }
+  .alaotsikko {
+    margin: .6rem 0 0; color: var(--punainen); font-weight: 500;
+    text-transform: uppercase; letter-spacing: .06em; font-size: 1.1rem;
+  }
+  .selite { color: var(--himmea); margin: 1rem 0 0; }
+
+  nav.sisallys { position: sticky; top: 0; z-index: 2; background: var(--tausta); border-bottom: 1px solid var(--raja); padding: .6rem 0; display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; }
+  nav.sisallys::-webkit-scrollbar { display: none; }
+  nav.sisallys a { flex: none; color: var(--teksti); text-decoration: none; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: .45rem .7rem; border: 1px solid var(--raja); }
+  nav.sisallys a:hover { border-color: var(--punainen); color: var(--punainen); }
+
+  h2 {
+    font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--punainen); margin: 2.6rem 0 .7rem;
+  }
+  h3 { font-size: 1.15rem; font-weight: 700; margin: 1.6rem 0 .4rem; }
+  p { margin: 0 0 .8rem; }
+  ul, ol { margin: 0 0 .9rem; padding-left: 1.3rem; }
+  li { margin-bottom: .35rem; }
+  strong { font-weight: 600; }
+
+  .huomio { background: var(--pinta); border-left: 4px solid var(--punainen); padding: .8rem 1rem; margin: 1rem 0; font-size: .97rem; }
+  .huomio p:last-child { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: .4rem 0 1rem; font-size: .95rem; }
+  th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--raja); vertical-align: top; }
+  th { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--himmea); }
+  td:first-child { white-space: nowrap; }
+  .vertailu td:first-child { white-space: normal; font-weight: 600; }
+
+  kbd {
+    display: inline-block; min-width: 1.6em; text-align: center;
+    font-family: var(--fontti); font-size: .82rem; font-weight: 600;
+    border: 1px solid #BDBDBD; border-bottom-width: 2px; border-radius: 4px; padding: .05rem .4rem; background: #fff;
+  }
+  .merkki {
+    display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; padding: 0 .35em; vertical-align: middle;
+    background: #000; color: #fff; border: 2px solid #fff; outline: 1px solid #000; border-radius: 4px;
+    font-weight: 700; font-size: .9rem; line-height: 1;
+  }
+  .ikoni { display: inline-block; vertical-align: -4px; }
+  .vari { display: inline-block; width: .9em; height: .9em; border-radius: 2px; vertical-align: -1px; margin-right: .3em; border: 1px solid #0002; }
+  .suora { display: inline-block; width: 1.6em; height: .9em; background: #ff3b30; border-radius: 2px; vertical-align: -1px; }
+
+  ol.tarkistus { list-style: none; padding: 0; counter-reset: k; }
+  ol.tarkistus li { counter-increment: k; position: relative; padding-left: 2.2rem; margin-bottom: .6rem; }
+  ol.tarkistus li::before { content: counter(k); position: absolute; left: 0; top: .05rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; background: var(--punainen); color: #fff; font-size: .8rem; font-weight: 700; }
+
+  footer { margin-top: 3rem; font-size: .85rem; color: var(--himmea); }
+  footer a { color: var(--himmea); }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .sivupaa { padding-top: 1rem; }
+    .logo img { height: 48px; }
+    header.otsikko { padding: 1.5rem 0 1rem; }
+    table { font-size: .9rem; }
+    th, td { padding: .5rem .4rem; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    nav.sisallys, .takaisin { display: none; }
+    h2 { break-after: avoid; }
+    .huomio, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="kehys">
+  <div class="sivupaa">
+    <a class="logo" href="https://www.puhujuniorit.fi" aria-label="PuHu Juniorit, etusivu"><img src="../logo.png" alt="PuHu Vantaa" width="750" height="274"></a>
+    <a class="takaisin" href="../">&larr; Tulostaulut</a>
+  </div>
+
+  <header class="otsikko">
+    <h1>Käyttöohje</h1>
+    <p class="alaotsikko">Tulostaulut ajanottajille</p>
+    <p class="selite">Ohje koskee molempia tauluja: <strong>turnausta</strong> ja <strong>sarjapelejä</strong>. Erot on kerrottu kohdassa <a href="#versiot">Turnaus ja sarjapelit</a>.</p>
+  </header>
+
+  <nav class="sisallys" aria-label="Sisällys">
+    <a href="#ennen">Ennen peliä</a>
+    <a href="#kello">Kello</a>
+    <a href="#korjaus">Ajan korjaus</a>
+    <a href="#pisteet">Pisteet</a>
+    <a href="#virheet">Virheet</a>
+    <a href="#aikalisat">Aikalisät</a>
+    <a href="#summeri">Summeri</a>
+    <a href="#uusi">Uusi peli</a>
+    <a href="#asetukset">Asetukset</a>
+    <a href="#versiot">Versiot</a>
+    <a href="#nappaimet">Näppäimet</a>
+    <a href="#ongelmat">Ongelmat</a>
+  </nav>
+
+  <main>
+    <h2 id="ennen">Ennen ensimmäistä peliä</h2>
+    <ol class="tarkistus">
+      <li>Avaa <strong>tulostaulut.puhujuniorit.fi</strong> ja valitse taulu. Tee tämä verkkoyhteyden kanssa, niin taulu toimii jatkossa myös ilman verkkoa.</li>
+      <li>Tarkista <a href="#asetukset">asetuksista</a> (hammasratas <span class="ikoni" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span>) peliaika ja tauot. Paina <strong>Tallenna</strong>.</li>
+      <li>Kokeile summeria. Ääni kuuluu vasta, kun sivulla on klikattu kerran jotain. Säädä laitteen tai kaiuttimen äänenvoimakkuus.</li>
+      <li>Avaa koko näytön tila työkalurivin oikean reunan kulmasymbolista.</li>
+      <li>Varmista, ettei näyttö sammu. Kun kello käynnistetään ensimmäisen kerran, taulu yrittää pitää näytön päällä, ja työkalurivin alla oleva teksti kertoo, onnistuiko se. Jos teksti on vihreä, kaikki on kunnossa. Jos se on punertava, kytke laitteen näytön lepotila pois pelin ajaksi.</li>
+    </ol>
+    <div class="huomio"><p>Pidä sama välilehti auki koko turnauksen tai pelipäivän ajan. Pelitilanne säilyy, vaikka sivu latautuisi uudelleen, mutta se on tallessa vain tällä laitteella ja tässä selaimessa.</p></div>
+
+    <h2 id="kello">Kello ja pelin kulku</h2>
+    <p>Kello käynnistetään ja pysäytetään <strong>Käynnistä</strong>-painikkeella tai <kbd>välilyönnillä</kbd>. Välilyönti on nopein tapa, koska kellon pysäytykseen ei tarvitse tähdätä hiirellä.</p>
+
+    <h3>Vaiheet etenevät itsestään</h3>
+    <p>Peli koostuu vaiheista: jaksot (tai puoliajat), tauot niiden välissä ja tarvittaessa jatkoajat. Kun vaiheen aika loppuu:</p>
+    <ul>
+      <li>summeri soi</li>
+      <li>seuraava vaihe latautuu kelloon valmiiksi täydellä ajalla, ja kello jää odottamaan</li>
+      <li>taululle tulee ilmoitus, esimerkiksi ”2. jakso päättyi – seuraavaksi puoliaikatauko”.</li>
+    </ul>
+    <p>Seuraava vaihe alkaa vasta, kun painat <kbd>välilyöntiä</kbd> tai Käynnistä-painiketta. Myös tauot käynnistetään näin.</p>
+    <p>Kun viimeinen jakso päättyy, taulu tarkistaa tilanteen. Jos peli on tasan, seuraavaksi tulee tauko ennen jatkoaikaa ja sitten jatkoaika. Muuten taululle tulee <strong>Lopputulos</strong>.</p>
+
+    <h3>Jaksonumero</h3>
+    <p>Kellon alla oleva kehystetty merkki kertoo, mikä vaihe on menossa:</p>
+    <table>
+      <thead><tr><th>Merkki</th><th>Tarkoittaa</th></tr></thead>
+      <tbody>
+        <tr><td><span class="merkki">1</span> … <span class="merkki">4</span></td><td>Jakso tai puoliaika</td></tr>
+        <tr><td><span class="merkki">i</span></td><td>Tauko (jaksojen välissä, puoliaikatauko tai tauko ennen jatkoaikaa)</td></tr>
+        <tr><td><span class="merkki">JA</span> <span class="merkki">JA2</span></td><td>Jatkoaika, toinen jatkoaika jne.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Kellon värit</h3>
+    <ul>
+      <li><span class="vari" style="background:#fff"></span><strong>Valkoinen:</strong> peliaika käynnissä tai pysäytetty.</li>
+      <li><span class="vari" style="background:#ffd23f"></span><strong>Keltainen:</strong> alle minuutti jäljellä. Kello näyttää silloin myös sekunnin kymmenykset.</li>
+      <li><span class="vari" style="background:#ff3b30"></span><strong>Punainen:</strong> aika on loppunut.</li>
+      <li><span class="vari" style="background:#8fd4c9"></span><strong>Turkoosi:</strong> tauko tai ennakkolaskuri.</li>
+    </ul>
+
+    <h3>Seuraava vaihe käsin</h3>
+    <p>Kellon oikealla puolella on <strong>⏭</strong>-symboli, jolla vaiheen voi ohittaa, esimerkiksi jos tauko lyhennetään. Vahinkojen estämiseksi ensimmäinen painallus muuttaa symbolin punaiseksi <strong>Vahvista</strong>-painikkeeksi. Vasta toinen painallus 3 sekunnin sisällä siirtää vaiheen.</p>
+
+    <h2 id="korjaus">Ajan korjaus</h2>
+    <p>Avaa korjausikkuna <strong>klikkaamalla kelloa</strong> tai kellon vasemmalla puolella olevaa työkalusymbolia. Ikkunassa näkyy vaihe ja aika, joka päivittyy, vaikka kello kävisi.</p>
+    <ul>
+      <li><strong>Pikasäädöt:</strong> −1 min, −10 s, −1 s, +1 min, +10 s ja +1 s.</li>
+      <li><strong>Tarkka aika:</strong> kirjoita aika kenttään ja paina <kbd>Enter</kbd> tai <strong>Aseta</strong>.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Kirjoitat</th><th>Kelloon tulee</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>4:32</kbd> tai <kbd>4.32</kbd></td><td>4 min 32 s</td></tr>
+        <tr><td><kbd>432</kbd></td><td>4 min 32 s (kolme tai neljä numeroa = minuutit ja sekunnit)</td></tr>
+        <tr><td><kbd>1000</kbd></td><td>10 min 00 s</td></tr>
+        <tr><td><kbd>45</kbd></td><td>45 sekuntia (yksi tai kaksi numeroa = sekunnit)</td></tr>
+      </tbody>
+    </table>
+    <p>Korjausikkunan avaaminen ei pysäytä kelloa. <kbd>Välilyönti</kbd> käynnistää ja pysäyttää kellon myös ikkunan ollessa auki. Sulje ikkuna painikkeella <strong>Valmis</strong> tai näppäimellä <kbd>Esc</kbd>.</p>
+
+    <h2 id="pisteet">Pisteet</h2>
+    <p>Kummankin joukkueen pisteiden alla ovat painikkeet <strong>+1</strong>, <strong>+2</strong>, <strong>+3</strong> ja <strong>−1</strong>. Väärin kirjatut pisteet korjataan −1:llä tai <a href="#kumoa">Kumoa</a>-painikkeella.</p>
+    <p>Näppäimistöltä: kotijoukkue <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, vierasjoukkue <kbd>8</kbd> <kbd>9</kbd> <kbd>0</kbd>.</p>
+
+    <h2 id="virheet">Joukkuevirheet</h2>
+    <p>Lisää joukkuevirhe painikkeella <strong>+</strong> ja poista painikkeella <strong>−</strong>. Näppäimistöltä: kotijoukkue <kbd>F</kbd>, vierasjoukkue <kbd>J</kbd>.</p>
+    <ul>
+      <li>Virheiden määrä näkyy numerona ja lamppuina.</li>
+      <li>Kun virheraja ylittyy, numeron tilalle tulee <strong>punainen suorakaide</strong> <span class="suora" aria-hidden="true"></span>: jokaisesta seuraavasta virheestä tulee vapaaheitot. Rajan ylittävät lamput palavat punaisina.</li>
+      <li>Virheet nollautuvat automaattisesti, kun seuraava jakso (sarjapelit) tai puoliaika (turnaus) alkaa. Jatkoajalla virheet jatkuvat viimeisen jakson tai puoliajan luvuista.</li>
+    </ul>
+
+    <h2 id="aikalisat">Aikalisät</h2>
+    <p>Paina joukkueen <strong>Aikalisä</strong>-painiketta.</p>
+    <ul>
+      <li>Pelikello pysähtyy, ja kellon alle tulee joukkueen värinen <strong>60 sekunnin laskuri</strong>.</li>
+      <li>Kun 10 sekuntia on jäljellä, kuuluu lyhyt merkkiääni, ja aikalisän lopussa summeri soi.</li>
+      <li>Laskurin saa pois painikkeella <strong>Lopeta aikalisä</strong> tai käynnistämällä pelikellon.</li>
+      <li>Aikalisäilmaisimet ovat harmaita, kun aikalisää ei ole käytetty, ja muuttuvat joukkueen värisiksi aikalisä kerrallaan.</li>
+      <li>Kun joukkueen aikalisät on käytetty, painike ei tee mitään.</li>
+      <li>Vahingossa painettu aikalisä perutaan <a href="#kumoa">Kumoa</a>-painikkeella. Laskuri sulkeutuu ja aikalisä palautuu joukkueelle.</li>
+    </ul>
+
+    <h2 id="summeri">Summeri</h2>
+    <p>Taulu soittaa summeria automaattisesti, kun jakson tai tauon aika loppuu ja kun aikalisä päättyy.</p>
+    <p>Summeria voi soittaa myös käsin <strong>Summeri</strong>-painikkeella tai näppäimellä <kbd>B</kbd>. Ääni soi niin kauan kuin painike tai näppäin on pohjassa, kuitenkin vähintään 0,8 sekuntia. Käsin soitettu summeri toimii aina, vaikka automaattinen summeri olisi asetuksista kytketty pois.</p>
+    <p>Summerin äänen voi valita asetuksista: Perus, Hallisummeri, Korkea tai Syvä torvi. Ennen tallennusta ääntä voi kokeilla painikkeella <strong>Kuuntele valittu ääni</strong>.</p>
+
+    <h2 id="uusi">Kumoa ja uusi peli</h2>
+    <h3 id="kumoa">Kumoa</h3>
+    <p>Taaksepäin kääntyvä nuoli (tai näppäin <kbd>Z</kbd>) peruu viimeisimmän pisteen, virheen tai aikalisän. Painamalla useita kertoja voit perua useita kirjauksia.</p>
+    <div class="huomio"><p>Kumoa toimii vain kuluvan vaiheen sisällä. Kun vaihe vaihtuu (esimerkiksi jakso päättyy), aiempia kirjauksia ei voi enää kumota. Ne korjataan silloin pisteiden painikkeella <strong>−1</strong> ja virheiden painikkeella <strong>−</strong>. Kumoa ei myöskään peru kellon muutoksia.</p></div>
+    <h3>Uusi peli</h3>
+    <p><strong>Uusi peli</strong> -painike nollaa pisteet, joukkuevirheet, aikalisät ja kellon. Asetukset säilyvät. Ensimmäinen painallus muuttaa painikkeen punaiseksi tekstiksi <strong>Vahvista uusi peli</strong>, ja vasta toinen painallus 3 sekunnin sisällä nollaa pelin.</p>
+
+    <h2 id="asetukset">Asetukset</h2>
+    <p>Asetukset avataan hammasratassymbolista. Asetusten avaaminen pysäyttää kellon. Muutokset otetaan käyttöön <strong>Tallenna</strong>-painikkeella. Jos peli ei ole vielä alkanut, kello päivittyy uuteen aikaan heti.</p>
+    <table>
+      <thead><tr><th>Asetus</th><th>Selitys</th></tr></thead>
+      <tbody>
+        <tr><td>Pikavalinnat</td><td>Täyttävät pelimuodon asetukset kerralla. Turnaus: 2×12 tai 2×15. Sarjapelit: 4×10 tai 4×8.</td></tr>
+        <tr><td>Jakson tai puoliajan pituus</td><td>Peliaika minuutteina.</td></tr>
+        <tr><td>Jaksojen määrä</td><td>Vain sarjapeleissä: 4 jaksoa tai 2 puoliaikaa.</td></tr>
+        <tr><td>Jatkoajan pituus</td><td>Yhden jatkoajan pituus.</td></tr>
+        <tr><td>Tauot</td><td>Tauko jaksojen välillä (sarjapelit), puoliaikatauko ja tauko ennen jatkoaikaa.</td></tr>
+        <tr><td>Ennakkolaskuri</td><td>Vain sarjapeleissä, oletuksena pois päältä. Kun se on päällä, taulu laskee ennen peliä joko asetetun ajan tai ottelun alkamisaikaan.</td></tr>
+        <tr><td>Joukkuevirheraja</td><td>Virheiden määrä, jonka jälkeen seuraavista virheistä tulee vapaaheitot.</td></tr>
+        <tr><td>Automaattinen summeri</td><td>Kytkee kellon ja aikalisän summerit pois. Käsin soitettava summeri toimii silti.</td></tr>
+        <tr><td>Summerin ääni</td><td>Neljä vaihtoehtoa, kokeiltavissa ennen tallennusta.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="versiot">Turnaus ja sarjapelit</h2>
+    <table class="vertailu">
+      <thead><tr><th></th><th>Turnaus</th><th>Sarjapelit</th></tr></thead>
+      <tbody>
+        <tr><td>Peliaika</td><td>2 × 12 min (tai 2 × 15)</td><td>4 × 10 min (tai 4 × 8)</td></tr>
+        <tr><td>Tauot</td><td>Puoliaikatauko 3 min</td><td>2 min jaksojen välissä, puoliaikatauko 5 min</td></tr>
+        <tr><td>Jatkoaika</td><td>3 min, tauko ennen 2 min</td><td>5 min (4×8: 4 min), tauko ennen 2 min</td></tr>
+        <tr><td>Joukkuevirheet</td><td>Puoliajoittain, raja 7: vapaaheitot 8. virheestä</td><td>Jaksoittain, raja 4: vapaaheitot 5. virheestä</td></tr>
+        <tr><td>Aikalisät</td><td>1 per puoliaika, 1 per jatkoaika</td><td>2 ensimmäisellä puoliajalla, 3 toisella, 1 per jatkoaika</td></tr>
+        <tr><td>Ennakkolaskuri</td><td>Ei</td><td>Valinnainen</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="nappaimet">Pikanäppäimet</h2>
+    <table>
+      <thead><tr><th>Näppäin</th><th>Toiminto</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>välilyönti</kbd></td><td>Käynnistä tai pysäytä kello</td></tr>
+        <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Kotijoukkueelle 1, 2 tai 3 pistettä</td></tr>
+        <tr><td><kbd>8</kbd> <kbd>9</kbd> <kbd>0</kbd></td><td>Vierasjoukkueelle 1, 2 tai 3 pistettä</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Joukkuevirhe kotijoukkueelle</td></tr>
+        <tr><td><kbd>J</kbd></td><td>Joukkuevirhe vierasjoukkueelle</td></tr>
+        <tr><td><kbd>Z</kbd></td><td>Kumoa</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Summeri (niin kauan kuin pohjassa)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Sulje asetukset tai korjausikkuna</td></tr>
+      </tbody>
+    </table>
+    <p>Pikanäppäimet eivät toimi, kun asetukset tai korjausikkuna on auki. Poikkeus on välilyönti, joka käynnistää ja pysäyttää kellon myös korjausikkunassa.</p>
+
+    <h2 id="ongelmat">Ongelmatilanteet</h2>
+    <h3>Summeri ei kuulu</h3>
+    <p>Selain sallii äänen vasta, kun sivulla on klikattu jotain. Klikkaa mitä tahansa painiketta kerran ennen peliä. Tarkista myös laitteen äänenvoimakkuus ja se, ettei automaattista summeria ole kytketty asetuksista pois. Läppärin omat kaiuttimet eivät kuulu täydessä hallissa. Kytke laite hallin äänentoistoon tai erilliseen kaiuttimeen.</p>
+    <h3>Näyttö sammuu</h3>
+    <p>Lue työkalurivin alla oleva teksti. Jos taulu ei pysty pitämään näyttöä päällä, kytke laitteen näytön lepotila pois pelin ajaksi: Macissa Järjestelmäasetukset → Lukitusnäyttö, Windowsissa Asetukset → Järjestelmä → Virta, iPadissa Näyttö ja kirkkaus → Automaattinen lukitus.</p>
+    <h3>Sivu ei aukea hallissa</h3>
+    <p>Jos taulua ei ole avattu tällä laitteella aiemmin, sen avaamiseen tarvitaan verkkoyhteys. Avaa taulu jatkossa aina ennen hallille lähtöä.</p>
+    <h3>Taululla näkyy vanha versio</h3>
+    <p>Taulu näyttää ensin laitteelle tallennetun version ja hakee uuden taustalla. Päivitys näkyy, kun sivun avaa toisen kerran.</p>
+    <h3>Kello pysähtyi tai vaihe vaihtui vahingossa</h3>
+    <p>Käynnistä kello uudelleen ja korjaa aika <a href="#korjaus">korjausikkunasta</a>. Jos vaihe vaihtui liian aikaisin, aseta oikea aika korjausikkunasta. Taulu ei pysty palaamaan edelliseen vaiheeseen.</p>
+  </main>
+
+  <footer>
+    <p><a href="../">Tulostaulut</a> · <a href="https://www.puhujuniorit.fi">PuHu Juniorit ry</a></p>
+  </footer>
+</div>
+</body>
+</html>

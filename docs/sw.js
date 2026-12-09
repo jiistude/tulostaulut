@@ -1,9 +1,9 @@
 // Offline-tuki: sivut tallentuvat laitteelle ensimmäisellä käynnillä.
 // Tallennettu versio näytetään heti, ja uusi versio haetaan taustalla
 // (näkyy seuraavalla avauskerralla). Nosta versiota, kun tiedostoja lisätään.
-const V = 'tulostaulut-v7';
+const V = 'tulostaulut-v8';
 const CORE = [
-  './', './turnaus/', './sarjapelit/',
+  './', './turnaus/', './sarjapelit/', './ohje/',
   './manifest.webmanifest', './turnaus/manifest.webmanifest', './sarjapelit/manifest.webmanifest',
   './ikoni-192.png', './ikoni-512.png', './logo.png'
 ];
