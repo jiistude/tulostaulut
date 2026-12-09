@@ -6,7 +6,7 @@ Selaimessa toimivat koripallon tulostaulut osoitteessa https://tulostaulut.puhuj
 |---|---|
 | `/` | Valintasivu |
 | `/turnaus/` | Turnausversio: 2 × 12 tai 2 × 15 min, puoliaikatauko 3 min, jatkoaika 3 min, joukkuevirheet puoliajoittain (raja 7), 1 aikalisä per puoliaika ja per jatkoaika |
-| `/sarjapelit/` | FIBA-versio: 4 × 10 min, ennakkolaskuri, tauot, joukkuevirheraja 4, aikalisät 2 + 3 + 1 per jatkoaika |
+| `/sarjapelit/` | Sarjapelit: 4 × 10 tai 4 × 8 min, tauot 2 / 5 / 2 min, joukkuevirheraja 4, aikalisät 2 + 3 + 1 per jatkoaika, ennakkolaskuri valinnaisena |
 
 ## Miten tämä toimii
 
