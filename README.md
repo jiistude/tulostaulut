@@ -20,4 +20,4 @@ Selaimessa toimivat koripallon tulostaulut osoitteessa https://tulostaulut.puhuj
 GitHub Pages, haara `main`, kansio `/docs`. Oma osoite tiedostossa `docs/CNAME`.
 DNS: CNAME `tulostaulut` → `jiistude.github.io`.
 
-Muutokset tehdään pull requestina. Kun `docs/`-kansioon lisätään uusia tiedostoja, lisää ne `sw.js`:n `CORE`-listaan ja nosta versionumeroa (`tulostaulut-v1` → `v2`).
+Muutokset tehdään pull requestina. Kun `docs/`-kansioon lisätään uusia tiedostoja, lisää ne `sw.js`:n `CORE`-listaan ja nosta versionumeroa (esim. `tulostaulut-v2` → `v3`).

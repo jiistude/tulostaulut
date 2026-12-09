@@ -77,6 +77,10 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
 .f small{grid-column:1/-1;color:var(--mut);margin-top:-8px}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .dlg .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.fixd #fixClock{font-size:clamp(64px,14vw,96px);text-align:center;color:#fff}
+.fixd #fixPh{text-align:center;margin-bottom:-10px}
+.fixd .adj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fixd input.bad{border-color:var(--red)}
 .primary{background:#1f7a3a;border-color:#2b9a4c}
 :fullscreen .wrap{max-width:none}
 .mid{display:flex;justify-content:center;padding-top:clamp(40px,5vw,56px)}
@@ -100,9 +104,7 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
     <div class="banner" id="banner"><span id="bannerTxt">Jakso päättyi</span><button id="nextB" class="primary">Käynnistä</button></div>
     <div class="ctrl">
       <button id="run">Käynnistä</button>
-      <div class="adj">
-        <button data-adj="-60000">−1 min</button><button data-adj="-1000">−1 s</button><button data-adj="1000">+1 s</button><button data-adj="60000">+1 min</button>
-      </div>
+      <button id="fix">Korjaa aika</button>
       <button id="horn" title="Pidä pohjassa soittaaksesi pidempään (näppäin B)">Summeri</button>
       <button id="next" title="Siirry heti seuraavaan vaiheeseen">Seuraava vaihe</button>
       <button id="undo">Kumoa</button>
@@ -112,6 +114,20 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
     <p class="wl" id="wl">Näytön valveillapito käynnistyy, kun kello käynnistetään.</p>
   </div>
   <p class="keys"><kbd>Välilyönti</kbd> kello · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> koti pisteet · <kbd>8</kbd><kbd>9</kbd><kbd>0</kbd> vieras pisteet · <kbd>F</kbd>/<kbd>J</kbd> joukkuevirhe koti/vieras · <kbd>Z</kbd> kumoa · <kbd>B</kbd> summeri</p>
+</div>
+
+<div class="ov" id="fixOv">
+  <form class="dlg fixd" id="fixForm">
+    <h2>Korjaa aika</h2>
+    <div id="fixPh" class="lbl"></div>
+    <div id="fixClock" class="num">0:00</div>
+    <div class="adj">
+      <button type="button" data-adj="-60000">−1 min</button><button type="button" data-adj="-10000">−10 s</button><button type="button" data-adj="-1000">−1 s</button>
+      <button type="button" data-adj="60000">+1 min</button><button type="button" data-adj="10000">+10 s</button><button type="button" data-adj="1000">+1 s</button>
+    </div>
+    <label class="f">Aseta tarkka aika<input id="fixIn" inputmode="decimal" autocomplete="off" placeholder="esim. 4:32"></label>
+    <div class="act"><button type="submit" class="primary">Aseta</button><button type="button" id="fixClose">Valmis</button></div>
+  </form>
 </div>
 
 <div class="ov" id="ov">
@@ -211,6 +227,7 @@ function advance(){
 
 function drawClock(){
   const c=$('clock');c.textContent=fmt(S.remain);
+  $('fixClock').textContent=c.textContent;$('fixPh').textContent=phaseName();
   c.className='num ph-'+S.phase+(c.textContent.length>5?' long':'')+(S.phase==='game'?(S.remain<=0?' zero':S.remain<60000?' low':''):'');
 }
 function draw(){
@@ -344,6 +361,20 @@ function readCfg(){
   c.pen=Math.round(c.pen);return c;
 }
 $('cTest').onclick=()=>{audio();if(!ac)return;try{tone($('cSound').value).stop(ac.currentTime+1)}catch(e){}};
+function openFix(){$('fixIn').value='';$('fixIn').classList.remove('bad');drawClock();$('fixOv').classList.add('show')}
+const closeFix=()=>$('fixOv').classList.remove('show');
+function parseTime(v){
+  v=v.trim().replace(',', '.');let m;
+  if(m=v.match(/^(\d{1,3})[:.](\d{1,2})$/))return(+m[1]*60+ +m[2])*1000;
+  if(m=v.match(/^(\d{3,4})$/))return(+v.slice(0,-2)*60+ +v.slice(-2))*1000;
+  if(m=v.match(/^(\d{1,2})$/))return +v*1000;
+  return null;
+}
+$('fix').onclick=openFix;$('fixClose').onclick=closeFix;
+$('fixOv').addEventListener('click',e=>{if(e.target.id==='fixOv')closeFix()});
+$('fixForm').onsubmit=e=>{e.preventDefault();const ms=parseTime($('fixIn').value);
+  if(ms===null||S.phase==='end'){$('fixIn').classList.add('bad');return}
+  S.remain=ms;$('fixIn').value='';$('fixIn').classList.remove('bad');draw()};
 $('set').onclick=openSet;$('cancel').onclick=closeSet;
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('cLen').value=b.dataset.p;$('cOt').value=3;$('cHalf').value=3});
 $('form').onsubmit=e=>{e.preventDefault();
@@ -353,7 +384,8 @@ $('form').onsubmit=e=>{e.preventDefault();
 $('newGame').onclick=()=>{const cfg=readCfg();S=JSON.parse(JSON.stringify(DEF));S.cfg=cfg;S.period=1;enterGame();hist=[];running=false;endTimeout();closeSet();draw()};
 
 document.addEventListener('keydown',e=>{
-  if(e.target.matches('input,select')||$('ov').classList.contains('show')){if(e.key==='Escape')closeSet();return}
+  if(e.key===' '&&$('fixOv').classList.contains('show')&&!e.target.matches('input,select')){e.preventDefault();audio();toggle();return}
+  if(e.target.matches('input,select')||document.querySelector('.ov.show')){if(e.key==='Escape'){closeSet();closeFix()}return}
   const k=e.key.toLowerCase(),m={'1':['home',1],'2':['home',2],'3':['home',3],'8':['away',1],'9':['away',2],'0':['away',3]};
   if(k===' '){e.preventDefault();audio();toggle()}
   else if(m[k])points(...m[k]);
