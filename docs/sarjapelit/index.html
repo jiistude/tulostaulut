@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 .board{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.5vw,28px);box-shadow:0 20px 60px -20px #000c}
 .num{font-family:"Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;line-height:.9}
 .top{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px;padding-bottom:clamp(10px,2vw,20px);border-bottom:1px solid var(--line)}
-#clock{font-size:clamp(84px,17vw,200px);color:var(--clock);letter-spacing:.01em;cursor:pointer;user-select:none}
+#clock{font-size:clamp(64px,min(17vw,21vh),200px);color:var(--clock);letter-spacing:.01em;cursor:pointer;user-select:none}
 #clock.low{color:#ffd23f}#clock.zero{color:var(--red)}#clock.ph-break,#clock.ph-pre{color:#8fd4c9}#clock.ph-end{color:var(--mut)}#clock.long{font-size:clamp(60px,12vw,150px)}
 .sub{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;width:100%;color:var(--mut)}
 .sub #fix{justify-self:end}.sub #next{justify-self:start}
@@ -41,7 +41,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 .team{display:grid;gap:12px;justify-items:center;text-align:center}
 .team input.name{width:100%;max-width:340px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--c);font:600 clamp(20px,3vw,30px)/1.2 "Barlow Condensed";text-align:center;text-transform:uppercase;letter-spacing:.03em;padding:4px 8px}
 .team input.name:hover,.team input.name:focus{border-color:var(--line);outline:none}
-.score{font-size:clamp(96px,16vw,190px);color:var(--c);transition:transform .15s}
+.score{font-size:clamp(64px,min(16vw,17vh),190px);color:var(--c);transition:transform .15s}
 .score.bump{transform:scale(1.06)}
 .btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:340px}
 button{font:600 17px/1 Barlow,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#1f2327;color:var(--ink);cursor:pointer}
@@ -62,7 +62,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #toLbl{font:600 clamp(20px,3vw,30px)/1.1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.03em;color:var(--c)}
 #toClock{font-size:clamp(56px,9vw,96px);color:#fff;min-width:2ch;text-align:center}
 #toClock.warn{color:var(--red)}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:clamp(14px,2vw,22px)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:clamp(10px,2vw,22px);position:sticky;bottom:0;z-index:3;background:var(--panel);padding:10px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid transparent}
+.ctrl.stuck{border-top-color:var(--line);box-shadow:0 -12px 24px -12px #000}
+@media(max-height:900px) and (min-width:601px){.board{padding:14px 22px}.top{gap:4px;padding-bottom:10px}.teams{padding-top:10px}.team{gap:8px}.fouls{gap:3px;padding:6px 12px}.fcount{font-size:38px}.fbtn{min-height:46px}.btns button,.row button{min-height:44px}.pbox{height:52px;min-width:52px;font-size:38px}.keys{display:none}.wl{margin-top:6px}}
 #run{min-width:150px;font-size:20px;background:#1f7a3a;border-color:#2b9a4c}
 #run.on{background:#9b1c16;border-color:#c22a22}
 #horn{background:#3a1d12;border-color:#a2471c;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -403,6 +405,7 @@ $('newG').onclick=()=>{const b=$('newG');
   if(Date.now()<newArm){newArm=0;b.classList.remove('arm');b.textContent='Uusi peli';newGame();return}
   newArm=Date.now()+3000;b.classList.add('arm');b.textContent='Vahvista uusi peli';
   setTimeout(()=>{if(Date.now()>=newArm){b.classList.remove('arm');b.textContent='Uusi peli'}},3050)};
+{const c=document.querySelector('.ctrl'),io=new IntersectionObserver(([e])=>c.classList.toggle('stuck',e.intersectionRatio<1),{threshold:[1],rootMargin:'0px 0px -1px 0px'});io.observe(c)}
 $('set').onclick=openSet;
 document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,b=$('fs');b.innerHTML=on?ICO_MIN:ICO_MAX;b.title=on?'Poistu koko näytöstä':'Koko näyttö';b.setAttribute('aria-label',b.title)});$('cancel').onclick=closeSet;
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const v=b.dataset.p.split(',');['cLen','cPer','cOt','cBrk','cHalf','cOtBrk'].forEach((id,i)=>$(id).value=v[i])});
