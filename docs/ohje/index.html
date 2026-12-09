@@ -83,7 +83,7 @@
     background: #000; color: #fff; border: 2px solid #fff; outline: 1px solid #000; border-radius: 4px;
     font-weight: 700; font-size: .9rem; line-height: 1;
   }
-  .ikoni { display: inline-block; vertical-align: -4px; }
+  .ikoni { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; vertical-align: middle; border: 1px solid var(--raja); border-radius: 6px; background: var(--pinta); color: var(--teksti); }
   .vari { display: inline-block; width: .9em; height: .9em; border-radius: 2px; vertical-align: -1px; margin-right: .3em; border: 1px solid #0002; }
   .suora { display: inline-block; width: 1.6em; height: .9em; background: #ff3b30; border-radius: 2px; vertical-align: -1px; }
 
@@ -142,9 +142,9 @@
     <h2 id="ennen">Ennen ensimmäistä peliä</h2>
     <ol class="tarkistus">
       <li>Avaa <strong>tulostaulut.puhujuniorit.fi</strong> ja valitse taulu. Tee tämä verkkoyhteyden kanssa, niin taulu toimii jatkossa myös ilman verkkoa.</li>
-      <li>Tarkista <a href="#asetukset">asetuksista</a> (hammasratas <span class="ikoni" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span>) peliaika ja tauot. Paina <strong>Tallenna</strong>.</li>
+      <li>Tarkista <a href="#asetukset">asetuksista</a> (hammasratas <span class="ikoni" role="img" aria-label="hammasratas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>) peliaika ja tauot. Paina <strong>Tallenna</strong>.</li>
       <li>Kokeile summeria. Ääni kuuluu vasta, kun sivulla on klikattu kerran jotain. Säädä laitteen tai kaiuttimen äänenvoimakkuus.</li>
-      <li>Avaa koko näytön tila työkalurivin oikean reunan kulmasymbolista.</li>
+      <li>Avaa koko näytön tila työkalurivin oikean reunan symbolista <span class="ikoni" role="img" aria-label="koko näyttö -symboli"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span>.</li>
       <li>Varmista, ettei näyttö sammu. Kun kello käynnistetään ensimmäisen kerran, taulu yrittää pitää näytön päällä, ja työkalurivin alla oleva teksti kertoo, onnistuiko se. Jos teksti on vihreä, kaikki on kunnossa. Jos se on punertava, kytke laitteen näytön lepotila pois pelin ajaksi.</li>
     </ol>
     <div class="huomio"><p>Pidä sama välilehti auki koko turnauksen tai pelipäivän ajan. Pelitilanne säilyy, vaikka sivu latautuisi uudelleen, mutta se on tallessa vain tällä laitteella ja tässä selaimessa.</p></div>
@@ -182,10 +182,10 @@
     </ul>
 
     <h3>Seuraava vaihe käsin</h3>
-    <p>Kellon oikealla puolella on <strong>⏭</strong>-symboli, jolla vaiheen voi ohittaa, esimerkiksi jos tauko lyhennetään. Vahinkojen estämiseksi ensimmäinen painallus muuttaa symbolin punaiseksi <strong>Vahvista</strong>-painikkeeksi. Vasta toinen painallus 3 sekunnin sisällä siirtää vaiheen.</p>
+    <p>Kellon oikealla puolella on symboli <span class="ikoni" role="img" aria-label="seuraava vaihe -symboli"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg></span>, jolla vaiheen voi ohittaa, esimerkiksi jos tauko lyhennetään. Vahinkojen estämiseksi ensimmäinen painallus muuttaa symbolin punaiseksi <strong>Vahvista</strong>-painikkeeksi. Vasta toinen painallus 3 sekunnin sisällä siirtää vaiheen.</p>
 
     <h2 id="korjaus">Ajan korjaus</h2>
-    <p>Avaa korjausikkuna <strong>klikkaamalla kelloa</strong> tai kellon vasemmalla puolella olevaa työkalusymbolia. Ikkunassa näkyy vaihe ja aika, joka päivittyy, vaikka kello kävisi.</p>
+    <p>Avaa korjausikkuna <strong>klikkaamalla kelloa</strong> tai kellon vasemmalla puolella olevaa työkalusymbolia <span class="ikoni" role="img" aria-label="työkalusymboli"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>. Ikkunassa näkyy vaihe ja aika, joka päivittyy, vaikka kello kävisi.</p>
     <ul>
       <li><strong>Pikasäädöt:</strong> −1 min, −10 s, −1 s, +1 min, +10 s ja +1 s.</li>
       <li><strong>Tarkka aika:</strong> kirjoita aika kenttään ja paina <kbd>Enter</kbd> tai <strong>Aseta</strong>.</li>
@@ -231,13 +231,13 @@
 
     <h2 id="uusi">Kumoa ja uusi peli</h2>
     <h3 id="kumoa">Kumoa</h3>
-    <p>Taaksepäin kääntyvä nuoli (tai näppäin <kbd>Z</kbd>) peruu viimeisimmän pisteen, virheen tai aikalisän. Painamalla useita kertoja voit perua useita kirjauksia.</p>
+    <p>Taaksepäin kääntyvä nuoli <span class="ikoni" role="img" aria-label="kumoa-nuoli"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> (tai näppäin <kbd>Z</kbd>) peruu viimeisimmän pisteen, virheen tai aikalisän. Painamalla useita kertoja voit perua useita kirjauksia.</p>
     <div class="huomio"><p>Kumoa toimii vain kuluvan vaiheen sisällä. Kun vaihe vaihtuu (esimerkiksi jakso päättyy), aiempia kirjauksia ei voi enää kumota. Ne korjataan silloin pisteiden painikkeella <strong>−1</strong> ja virheiden painikkeella <strong>−</strong>. Kumoa ei myöskään peru kellon muutoksia.</p></div>
     <h3>Uusi peli</h3>
     <p><strong>Uusi peli</strong> -painike nollaa pisteet, joukkuevirheet, aikalisät ja kellon. Asetukset säilyvät. Ensimmäinen painallus muuttaa painikkeen punaiseksi tekstiksi <strong>Vahvista uusi peli</strong>, ja vasta toinen painallus 3 sekunnin sisällä nollaa pelin.</p>
 
     <h2 id="asetukset">Asetukset</h2>
-    <p>Asetukset avataan hammasratassymbolista. Asetusten avaaminen pysäyttää kellon. Muutokset otetaan käyttöön <strong>Tallenna</strong>-painikkeella. Jos peli ei ole vielä alkanut, kello päivittyy uuteen aikaan heti.</p>
+    <p>Asetukset avataan hammasratassymbolista <span class="ikoni" role="img" aria-label="hammasratas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>. Asetusten avaaminen pysäyttää kellon. Muutokset otetaan käyttöön <strong>Tallenna</strong>-painikkeella. Jos peli ei ole vielä alkanut, kello päivittyy uuteen aikaan heti.</p>
     <table>
       <thead><tr><th>Asetus</th><th>Selitys</th></tr></thead>
       <tbody>
