@@ -66,6 +66,8 @@
     background: var(--punainen); color: #fff; border: 2px solid var(--punainen);
     padding: .6rem 1rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
   }
+  .nappi.toissijainen { background: transparent; color: var(--teksti); border-color: var(--musta); }
+  .taulu:hover .nappi.toissijainen { background: var(--musta); border-color: var(--musta); color: #fff; }
   .taulu:hover .nappi { background: var(--punainen-tumma); border-color: var(--punainen-tumma); }
 
   .huomio { background: var(--pinta); border-left: 4px solid var(--punainen); padding: .8rem 1rem; margin: 2rem 0 0; font-size: .95rem; }
@@ -114,6 +116,15 @@
   </main>
 
   <p class="huomio">Avaa taulu kerran verkkoyhteyden kanssa, niin se toimii jatkossa myös ilman verkkoa.</p>
+
+  <h2 class="osio">Ohjeet</h2>
+  <a class="taulu" href="ohje/" style="--vari:#5E5E5E">
+    <div>
+      <p class="nimi">Käyttöohje</p>
+      <p class="tiedot">Kellon käyttö, ajan korjaus, virheet, aikalisät, asetukset ja pikanäppäimet</p>
+    </div>
+    <span class="nappi toissijainen">Lue <span aria-hidden="true">&rarr;</span></span>
+  </a>
 
   <footer>
     <p><a href="https://www.puhujuniorit.fi">PuHu Juniorit ry</a></p>
