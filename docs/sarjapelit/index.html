@@ -27,8 +27,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 .top{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px;padding-bottom:clamp(10px,2vw,20px);border-bottom:1px solid var(--line)}
 #clock{font-size:clamp(84px,17vw,200px);color:var(--clock);letter-spacing:.01em;cursor:pointer;user-select:none}
 #clock.low{color:#ffd23f}#clock.zero{color:var(--red)}#clock.ph-break,#clock.ph-pre{color:#8fd4c9}#clock.ph-end{color:var(--mut)}#clock.long{font-size:clamp(60px,12vw,150px)}
-.sub{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;color:var(--mut)}
-#period{font-family:"Barlow Condensed";font-size:30px;font-weight:600;color:var(--ink)}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;width:100%;color:var(--mut)}
+.sub #fix{justify-self:end}.sub #next{justify-self:start}
+.pbox{display:inline-grid;place-items:center;min-width:60px;height:60px;padding:0 12px;border:3px solid #fff;border-radius:8px;background:#000;color:#fff;font:700 44px/1 "Barlow Condensed",sans-serif}
+.pbox.hide{visibility:hidden}
+.tiny{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;padding:0 10px;background:transparent;border-color:transparent;color:#6f757c}
+.tiny:hover{color:var(--ink);background:#1f2327;border-color:var(--line)}
+.tiny:disabled{opacity:.3;cursor:default}
+.tiny.arm{color:#fff;background:var(--red);border-color:var(--red)}
+.tiny.arm::after{content:"Vahvista";font-weight:600}
 .poss{display:flex;gap:6px;align-items:center}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,2.5vw,28px);padding-top:clamp(12px,2vw,22px)}
 .team{display:grid;gap:12px;justify-items:center;text-align:center}
@@ -83,6 +90,7 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
 .fixd input.bad{border-color:var(--red)}
 .ico{display:inline-grid;place-items:center;min-width:52px;padding:0 14px}
 .ico:disabled{opacity:.4;cursor:default}
+.fbtn{min-width:64px;min-height:52px;font-size:30px;font-weight:600;line-height:1;padding:0}
 .primary{background:#1f7a3a;border-color:#2b9a4c}
 :fullscreen .wrap{max-width:none}
 @media(max-width:600px){.btns{grid-template-columns:repeat(2,minmax(0,1fr))}.fcount{font-size:38px}.lamp{width:12px;height:12px}.keys{display:none}}
@@ -93,9 +101,9 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
 <div class="wrap">
   <div class="board">
     <div class="top">
-      <div id="clock" class="num" title="Klikkaa käynnistääksesi tai pysäyttääksesi">10:00</div>
+      <div id="clock" class="num" title="Korjaa aika klikkaamalla">10:00</div>
       <div class="sub">
-        <span id="period">1. jakso</span>
+        <button id="fix" class="tiny" title="Korjaa aika" aria-label="Korjaa aika"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button><span id="period" class="pbox" role="status">1</span><button id="next" class="tiny" title="Seuraava vaihe" aria-label="Seuraava vaihe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
       </div>
       <div class="tobox" id="tobox" role="timer"><span id="toLbl">Aikalisä</span><span id="toClock" class="num">60</span><button id="toEnd">Lopeta aikalisä</button></div>
     </div>
@@ -103,9 +111,7 @@ kbd{font:600 12px Barlow;border:1px solid #3a4046;border-radius:4px;padding:1px 
     <div class="banner" id="banner"><span id="bannerTxt">Jakso päättyi</span><button id="nextB" class="primary">Käynnistä</button></div>
     <div class="ctrl">
       <button id="run">Käynnistä</button>
-      <button id="fix">Korjaa aika</button>
       <button id="horn" title="Pidä pohjassa soittaaksesi pidempään (näppäin B)">Summeri</button>
-      <button id="next" title="Siirry heti seuraavaan vaiheeseen">Seuraava vaihe</button>
       <button id="undo" class="ico" title="Kumoa (Z)" aria-label="Kumoa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
       <button id="set" class="ico" title="Asetukset" aria-label="Asetukset"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
       <button id="fs" class="ico" title="Koko näyttö" aria-label="Koko näyttö"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
@@ -177,7 +183,7 @@ $('teams').innerHTML=['home','away'].map(t=>`
    <span class="lbl">Joukkuevirheet</span>
    <span class="fcount num" id="${t}F">0</span>
    <div class="lamps" id="${t}L"></div>
-   <div class="row"><button data-f="${t}" data-v="1">+ virhe</button><button data-f="${t}" data-v="-1">− virhe</button></div>
+   <div class="row"><button class="fbtn" data-f="${t}" data-v="-1" title="Poista joukkuevirhe" aria-label="Poista joukkuevirhe">−</button><button class="fbtn" data-f="${t}" data-v="1" title="Lisää joukkuevirhe" aria-label="Lisää joukkuevirhe">+</button></div>
   </div>
   <div class="row"><span class="lbl">Aikalisät</span><div class="tos" id="${t}T"></div><button data-to="${t}">Aikalisä</button></div>
  </section>`).join('');
@@ -192,6 +198,10 @@ function fmt(ms){
 function periodName(p){return p>S.cfg.periods?(p-S.cfg.periods>1?`${p-S.cfg.periods}. jatkoaika`:'Jatkoaika'):`${p}. ${S.cfg.periods===2?'puoliaika':'jakso'}`}
 const lc=s=>s[0].toLowerCase()+s.slice(1);
 function breakName(p){return p>S.cfg.periods?'Tauko ennen jatkoaikaa':p===half()+1?'Puoliaikatauko':'Tauko'}
+function periodShort(){
+  if(S.phase==='pre')return '';if(S.phase==='break')return 'i';
+  const p=S.period,c=S.cfg.periods;return p<=c?String(p):(p-c>1?'JA'+(p-c):'JA');
+}
 function phaseName(){return S.phase==='pre'?'Ottelun alkuun':S.phase==='break'?breakName(S.period):S.phase==='end'?'Lopputulos':periodName(S.period)}
 
 /* vaiheiden kestot */
@@ -238,7 +248,7 @@ function drawClock(){
 }
 function draw(){
   drawClock();
-  $('period').textContent=phaseName();
+  const pb=$('period'),pn=phaseName();pb.textContent=periodShort();pb.title=pn;pb.setAttribute('aria-label',pn);pb.classList.toggle('hide',S.phase==='pre');
   for(const t of ['home','away']){
     const d=S[t],n=$(t+'N');
     if(document.activeElement!==n)n.value=d.name;
@@ -352,8 +362,11 @@ document.addEventListener('click',e=>{
   else if(b.dataset.to){const d=S[b.dataset.to];if(d.to>0){snap(true);d.to--;if(S.phase==='game')stop();startTimeout(b.dataset.to);draw()}}
   else if(b.dataset.adj){if(S.phase!=='end'){S.remain=Math.max(0,S.remain+ +b.dataset.adj);draw()}}
 });
-$('clock').onclick=toggle;$('run').onclick=toggle;$('nextB').onclick=start;
-$('next').onclick=advance;
+$('clock').onclick=()=>openFix();$('run').onclick=toggle;$('nextB').onclick=start;
+let nextArm=0;
+$('next').onclick=()=>{const b=$('next');
+  if(Date.now()<nextArm){nextArm=0;b.classList.remove('arm');advance();return}
+  nextArm=Date.now()+3000;b.classList.add('arm');setTimeout(()=>{if(Date.now()>=nextArm)b.classList.remove('arm')},3050)};
 $('undo').onclick=()=>{const h=hist.pop();if(h){const o=JSON.parse(h);if(o.tout)endTimeout();delete o.tout;Object.assign(S,o);draw()}};
 $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 for(const t of ['home','away'])$(t+'N').addEventListener('input',e=>{S[t].name=e.target.value;save()});
